@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jashn-e-Shadi | Arsi Fatima & Sahid Husaini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f6e27a;
+      --silver: #e2e8f0;
+      --muted: #b8c9c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0f3d32 0%, #051c17 55%, #020c0a 100%);
+      color: var(--silver);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .scene {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* FRONT COVER */
+    .cover {
+      background: linear-gradient(155deg, #0b3a30 0%, #05201a 60%, #082b23 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 640px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(212, 175, 55, 0.12);
+      position: relative;
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .emblem-786 {
+      width: 58px;
+      height: 58px;
+      border: 1.5px solid var(--silver);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .emblem-786 .moon { font-size: 20px; color: var(--gold-light); }
+
+    .date-badge { text-align: right; }
+    .date-badge .event {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--silver);
+    }
+    .date-badge .date-box {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 10px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+    .date-badge .day-box {
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .couple-hearts {
+      text-align: center;
+      margin: 18px 0 8px;
+    }
+    .couple-hearts .name-line {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .couple-hearts .humrah {
+      display: inline-block;
+      margin: 6px 0;
+      padding: 2px 14px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+    .monogram {
+      font-family: 'Great Vibes', cursive;
+      font-size: 46px;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    /* CLICKABLE INVITATION BUTTON */
+    .seal-btn {
+      width: 162px;
+      height: 162px;
+      margin: 10px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #30260d 0%, #171206 70%, #0d0a03 100%);
+      border: 3px dashed var(--gold);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.25), 0 0 28px rgba(212, 175, 55, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--gold-light);
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+      position: relative;
+      z-index: 10;
+    }
+    .seal-btn:active { transform: scale(0.94); }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2), 0 0 22px rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 0 9px rgba(212, 175, 55, 0.15), 0 0 38px rgba(246, 226, 122, 0.65); }
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      animation: blink 1.8s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .to-box {
+      border: 1.5px solid rgba(226, 232, 240, 0.65);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 12px;
+    }
+    .to-box .label { color: var(--gold-light); font-weight: 600; font-size: 11px; }
+    .to-box .guest { font-family: 'Playfair Display', serif; font-size: 15px; color: #fff; margin-top: 2px; }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 12px;
+    }
+    .cover-footer strong { color: #fff; font-size: 11px; }
+    .cover-footer .right { text-align: right; font-size: 9px; }
+
+    /* INSIDE CARD */
+    .inside {
+      display: none;
+      background: linear-gradient(160deg, #0b392f 0%, #051f19 60%, #072921 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(212, 175, 55, 0.1);
+      animation: fadeIn 0.45s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .inside-badge {
+      font-size: 11px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b58d24);
+      color: #06211b;
+      font-weight: 600;
+      border-color: var(--gold-light);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.35s ease; }
+
+    .ornate-box {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 16px 14px;
+      background: rgba(0, 0, 0, 0.18);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .duas {
+      font-size: 9.5px;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .bismillah { font-size: 10.5px; font-style: italic; color: var(--gold-light); margin-bottom: 8px; }
+    .person-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #fff; margin: 4px 0; }
+    .person-meta { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .weds-pill {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 4px 20px;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 24px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+    .invite-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--silver);
+      padding: 10px;
+      border: 1px solid rgba(226, 232, 240, 0.35);
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .humble-box {
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: rgba(212, 175, 55, 0.08);
+      font-size: 11px;
+      line-height: 1.45;
+      color: #fff;
+      text-align: center;
+    }
+    .humble-box strong {
+      display: block;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+    }
+
+    .programme-title {
+      display: inline-block;
+      margin: 12px 0 10px;
+      padding: 4px 22px;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--gold-light);
+    }
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+      font-size: 13px;
+    }
+    .t-row:last-child { border-bottom: none; }
+    .t-row .time { color: var(--gold-light); font-weight: 600; }
+
+    .venue-box {
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(212, 175, 55, 0.08);
+      text-align: center;
+    }
+    .venue-box .v-label { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold-light); }
+    .venue-box .v-name { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin: 4px 0 2px; }
+
+    .family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fam-card {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .fam-card h4 {
+      color: var(--gold-light);
+      font-size: 11.5px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 3px;
+    }
+    .fam-card.full { grid-column: span 2; }
+    .call-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37, #b58d24);
+      color: #051c17;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <!-- FRONT COVER -->
+    <section class="cover" id="coverPage">
+      <div class="cover-top">
+        <div class="emblem-786">
+          <span class="moon">☪</span>
+          <span>786</span>
+        </div>
+        <div class="date-badge">
+          <div class="event">Jashn-e-Shadi</div>
+          <div class="date-box">07 January 2027</div>
+          <div class="day-box">Thursday</div>
+        </div>
+      </div>
+
+      <div class="couple-hearts">
+        <div class="name-line">Arsi Fatima</div>
+        <div class="humrah">हमराह</div>
+        <div class="name-line">Sahid Husaini</div>
+        <div class="monogram">A &amp; S</div>
+      </div>
+
+      <button type="button" class="seal-btn" onclick="openCard()">
+        Invitation
+      </button>
+      <div class="tap-hint">Tap Invitation to Open</div>
+
+      <div class="to-box">
+        <div class="label">To Janav:</div>
+        <div class="guest">Mo. Akhtar Bhai<br>With Family, Delhi</div>
+      </div>
+
+      <div class="cover-footer">
+        <div>
+          <strong>From: Mohd. Rafik</strong><br>
+          Add. Moh. Ganesh Chaudari<br>
+          Chhibramau, Kannauj (U.P.)<br>
+          M. 8112897240, 86042 48667
+        </div>
+        <div class="right">
+          Aman Flex CBR<br>
+          7307249541, 995601972
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIDE CARD -->
+    <section class="inside" id="insidePage">
+      <div class="top-bar">
+        <span class="inside-badge">Jashn-e-Shadi</span>
+        <button type="button" class="close-btn" onclick="closeCard()">Close Cover</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="showTab('couple', this)">Bride &amp; Groom</button>
+        <button type="button" class="tab-btn" onclick="showTab('programme', this)">Programme</button>
+        <button type="button" class="tab-btn" onclick="showTab('family', this)">R.S.V.P. &amp; Family</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div class="tab-panel active" id="tab-couple">
+        <div class="ornate-box">
+          <div class="duas">
+            <div>May every happiness be yours in life, May the light of your home always remain bright.</div>
+            <div>May you always be with your loved ones, May God keep you happy and blessed always.</div>
+          </div>
+          <div class="bismillah">By the blessings of the Almighty, the Merciful, the Compassionate.... (Salam)</div>
+
+          <div class="person-name">Arsi Fatima</div>
+          <div class="person-meta">
+            D/o : Mohd. Rafik<br>
+            Add. Moh. Ganesh Chaudari<br>
+            Chhibramau, Kannauj (U.P.)
+          </div>
+
+          <div class="weds-pill">Weds</div>
+
+          <div class="person-name">Sahid Husaini</div>
+          <div class="person-meta">
+            S/o : Mod. Elyas Warsi<br>
+            Add. Moh. Ganesh Chaudari<br>
+            Chhibramau, Kannauj (U.P.)
+          </div>
+
+          <div class="invite-note">
+            With great pleasure, we invite you to the wedding programme of our beloved son and daughter. We hope you will grace the occasion with your kind presence and shower your blessings on the couple.
+          </div>
+        </div>
+
+        <div class="humble-box">
+          <strong>A Humble Request</strong>
+          Please do not make any excuses or miss this joyful occasion. Come and join us with happiness....<br>
+          <em>— Arhan</em>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div class="tab-panel" id="tab-programme">
+        <div class="ornate-box">
+          <div style="font-family:'Playfair Display',serif; font-size:24px; color:#fff;">Jashn-e-Shadi</div>
+          <div style="color:var(--gold-light); font-size:13px;">Insha Allah</div>
+          <div style="font-size:13px; color:#fff; margin-top:6px; font-weight:600;">07 January 2027, Thursday</div>
+          <div style="font-size:10.5px; color:var(--muted); margin-top:2px;">You are cordially invited to attend the functions as per programme</div>
+
+          <div class="programme-title">Programme</div>
+          <div class="t-row"><span>Dawate Duam</span><span class="time">12:00 PM</span></div>
+          <div class="t-row"><span>Amad Barat</span><span class="time">07:00 PM</span></div>
+          <div class="t-row"><span>Nikah</span><span class="time">11:00 PM</span></div>
+          <div class="t-row"><span>Rukhsati</span><span class="time">01:00 AM</span></div>
+        </div>
+
+        <div class="venue-box">
+          <div class="v-label">Venue</div>
+          <div class="v-name">New Sant Guest House</div>
+          <div style="font-size:12.5px; color:var(--muted);">Chhibramau (Kannauj)</div>
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div class="tab-panel" id="tab-family">
+        <div class="family-grid">
+          <div class="fam-card">
+            <h4>R.S.V.P.</h4>
+            Late Moh. Safi Idrisi<br>
+            Late Moh. Ravi Idrisii<br>
+            Moh. Rafik<br>
+            Moh. Salim Idrisi<br>
+            Moh. Asalam Idrisi<br>
+            Moh. Javed Idrisi
+          </div>
+          <div class="fam-card">
+            <h4>Son-in-Law</h4>
+            Moh. Faizan Idrisi<br>
+            Moh. Akram Idrisi
+            <h4 style="margin-top:10px;">Brother-in-Law</h4>
+            Moh. Kalimuddin Warsi<br>
+            Moh. Sharif Idrisi
+          </div>
+          <div class="fam-card full">
+            <h4>W.B.C.F</h4>
+            Moh. Kaisar, Moh. Kasim, Moh. Arif, Moh. Ayan, Moh. Rehan, Moh. Vilala, Moh. Ahil, Moh. Arhan
+          </div>
+        </div>
+
+        <a class="call-btn" href="tel:8112897240">Call Mohd. Rafik (8112897240)</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function openCard() {
+      document.getElementById('coverPage').style.display = 'none';
+      document.getElementById('insidePage').style.display = 'block';
+    }
+
+    function closeCard() {
+      document.getElementById('insidePage').style.display = 'none';
+      document.getElementById('coverPage').style.display = 'flex';
+    }
+
+    function showTab(tabName, btn) {
+      var panels = document.getElementsByClassName('tab-panel');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove('active');
+      }
+      var btns = document.getElementsByClassName('tab-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove('active');
+      }
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
